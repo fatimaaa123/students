@@ -1,0 +1,23 @@
+
+{% load static %}
+<!doctype html>
+<html>
+    <head>
+        <title>student profile</title>
+        <link rel="stylesheet" href="{% static 'students/css/style.css' %}"/>
+    </head>
+    <body>
+        <h1>student profile</h1>
+        <img src="{% static 'students/images/logo.png' %}" width="150"/>
+        
+        <!-- 1. Changed 'students' to 'student' -->
+        {% if student %}
+            <!-- 2. Changed 'Students.name' to 'student.name' -->
+            <h2>{{ student.name }}</h2>
+            <!-- 3. Changed 'Students.photo.url' to 'student.photo.url' -->
+            <img src="{{ student.photo.url }}" width="200" />
+        {% else %}
+            <p>No students yet </p>
+        {% endif %}
+    </body>
+</html>
